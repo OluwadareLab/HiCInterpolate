@@ -40,7 +40,21 @@ Weights are in [`models/`](https://github.com/OluwadareLab/HiCInterpolate/tree/m
 ## Documentation
 Please see the [wiki](https://github.com/OluwadareLab/HiCInterpolate/wiki) for an extensive documentation.
 
----
+## Problem
+Given two time-point Hi-C contact matrices, predicts the intermediate maps.
+
+## Result
+Leading PSNR, MS-SSIM, and HiCRep. Bioinformatics, 2026.
+
+## Run
+From [HowToRun.md](HowToRun.md). Pull the image, enter the container, point `src/inference/config.yaml` at a checkpoint in `models/`, then:
+
+```bash
+docker pull oluwadarelab/hicinterpolate
+docker run -itd --gpus all -v ${PWD}:${PWD} --name hicinterpolate oluwadarelab/hicinterpolate:latest
+docker exec -it hicinterpolate bash
+python inference.py --config config
+```
 
 ### Developers:
 
